@@ -5,30 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TravelFit</title>
 <style>
-:root{--page:#d9d2bf;--g:#2d6a4f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#16201b}}
-:root[data-theme="dark"]{--page:#16201b}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--page);height:100vh;overflow:hidden;display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;color:#1f2a24}
-#app{width:340px;height:680px;border:9px solid #14181a;border-radius:38px;background:#efeadc;position:relative;overflow:hidden}
-@media(max-width:440px){body{display:block;overflow:auto;height:auto}#app{width:100%;height:100dvh;border:0;border-radius:0}}
-.scr{height:100%;overflow-y:auto;padding:22px 18px 18px}
-h2{font-size:1.5rem;margin:.1em 0}.sub{color:#6b7068;font-size:.85rem}
-.card{background:#fff;border-radius:16px;padding:14px;margin:12px 0}
-.big{font-size:2.1rem;font-weight:700;line-height:1.1}
-button{font-family:inherit}
-.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--g);color:#fff;font-weight:600;font-size:.95rem;padding:13px;margin:10px 0;cursor:pointer}
-.btn.alt{background:#fff;color:var(--g);border:1px solid #cfd6cc}
-.lnk{background:none;border:0;color:var(--g);padding:6px 0;font-size:.85rem;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e0a030;outline-offset:2px}
-input,select{width:100%;font-weight:600;font-size:1rem;font-family:inherit;padding:11px;border:1px solid var(--g);border-radius:12px;background:#fff;color:#1f2a24;margin:6px 0}
-.row{display:flex;justify-content:space-between;align-items:center;font-size:.88rem;padding:3px 0}.row b{font-weight:600}
-.bar{height:7px;border-radius:5px;background:#e3dfd1;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--g)}
-.warn .big{color:#b86a10}.warn .bar i{background:#d99020}.over .big{color:#c0392b}.over .bar i{background:#c0392b}
-.chips{display:flex;gap:8px}.chip{flex:1;border:1px solid #cfd6cc;background:#fff;color:#1f2a24;border-radius:10px;padding:9px;font-weight:600;font-size:.85rem;cursor:pointer}
-.err{color:#c0392b;font-size:.82rem}.ok{color:var(--g);font-size:.82rem}.tag{font-size:.7rem;color:#fff;background:#d99020;border-radius:6px;padding:1px 6px}
-.sheet{position:absolute;inset:auto 0 0 0;background:#fff;border-radius:22px 22px 0 0;padding:18px;box-shadow:0 -10px 30px #0004}
-.toast{position:absolute;top:10px;left:14px;right:14px;background:#1f2a24;color:#fff;border-radius:12px;padding:9px 12px;font-size:.8rem}
+:root{
+  --page:#eef3ec;--surface:#f7f9f6;--card:#ffffff;--text:#17231d;--muted:#6c7a71;
+  --g:#245b43;--g2:#3f7d5b;--accent:#d69b37;--line:#dce4de;--danger:#c94b3f;--warn:#c47b16;
+  --shadow:0 18px 50px rgba(25,54,40,.12);--radius:24px;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;min-height:100vh;background:
+    radial-gradient(circle at 12% 15%,rgba(63,125,91,.14),transparent 26%),
+    radial-gradient(circle at 88% 85%,rgba(214,155,55,.10),transparent 24%),
+    var(--page);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--text);display:grid;place-items:center;padding:32px
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(36,91,67,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(36,91,67,.025) 1px,transparent 1px);background-size:32px 32px}
+#app{
+  width:min(1180px,100%);height:min(820px,calc(100vh - 64px));min-height:660px;
+  background:rgba(247,249,246,.92);border:1px solid rgba(255,255,255,.8);border-radius:34px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;backdrop-filter:blur(18px)
+}
+.scr{height:100%;overflow-y:auto;padding:clamp(24px,4vw,56px);scrollbar-width:thin;scrollbar-color:#b7c7bd transparent}
+.content{width:min(100%,960px);margin:0 auto;min-height:100%}
+.content.login-content{width:min(100%,1080px);display:flex;align-items:center}
+.content.login-content>.login-wrap{width:100%}
+h2{font-size:clamp(1.9rem,3vw,2.8rem);line-height:1.05;letter-spacing:-.035em;margin:.1em 0 .25em}
+.sub{color:var(--muted);font-size:.94rem;line-height:1.55}
+.card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(18px,2.2vw,26px);margin:18px 0;box-shadow:0 10px 30px rgba(24,52,39,.06)}
+.big{font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1;letter-spacing:-.04em}
+button,input,select{font:inherit}
+.btn{display:block;width:100%;border:0;border-radius:16px;background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;font-weight:750;font-size:.98rem;padding:14px 18px;margin:12px 0;cursor:pointer;box-shadow:0 8px 18px rgba(36,91,67,.2);transition:.18s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 11px 22px rgba(36,91,67,.24)}
+.btn:active{transform:translateY(0)}
+.btn.alt{background:#fff;color:var(--g);border:1px solid var(--line);box-shadow:none}
+.btn.alt:hover,.chip:hover{background:#f2f7f3}
+.lnk{background:none;border:0;color:var(--g);padding:7px 0;font-size:.9rem;font-weight:700;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(214,155,55,.5);outline-offset:2px}
+input,select{width:100%;font-weight:650;font-size:1rem;padding:13px 14px;border:1px solid #cbd8cf;border-radius:14px;background:#fff;color:var(--text);margin:7px 0 14px;transition:.18s ease}
+input:focus,select:focus{border-color:var(--g2);box-shadow:0 0 0 4px rgba(63,125,91,.08)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:.92rem;padding:6px 0}.row b{font-weight:750}
+.bar{height:10px;border-radius:999px;background:#e7ece8;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--g));border-radius:inherit;transition:width .25s ease}
+.warn .big{color:var(--warn)}.warn .bar i{background:linear-gradient(90deg,#e6aa45,#c47b16)}.over .big{color:var(--danger)}.over .bar i{background:linear-gradient(90deg,#e16659,#c94b3f)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.chip{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:14px;padding:11px;font-weight:750;font-size:.9rem;cursor:pointer;transition:.18s ease}
+.err{color:var(--danger);font-size:.84rem}.ok{color:var(--g);font-size:.86rem;line-height:1.5}.tag{display:inline-flex;margin-top:8px;font-size:.72rem;font-weight:750;color:#fff;background:var(--accent);border-radius:999px;padding:4px 9px}
+.sheet{position:absolute;inset:auto 0 0 0;background:rgba(255,255,255,.98);border-radius:28px 28px 0 0;padding:24px clamp(20px,5vw,48px);box-shadow:0 -20px 50px rgba(20,40,30,.18);border-top:1px solid var(--line);z-index:5}
+.sheet>*{max-width:720px;margin-left:auto;margin-right:auto}.sheet:before{content:"";display:block;width:54px;height:5px;border-radius:9px;background:#d6ddd8;margin:-8px auto 18px}
+.toast{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 32px));background:#1d2a23;color:#fff;border-radius:14px;padding:12px 16px;font-size:.86rem;box-shadow:0 12px 30px rgba(0,0,0,.18);z-index:9;text-align:center}
+.hero{padding:36px 0 10px}.brand{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:999px;font-weight:800;color:var(--g);box-shadow:0 7px 20px rgba(24,52,39,.05)}
+.brand-dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--g2),var(--accent))}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:800;color:var(--g2);margin-bottom:10px}
+.login-wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.75fr);gap:42px;align-items:center;max-width:980px!important;padding-top:28px}.login-copy h2{font-size:clamp(2.7rem,6vw,5rem);max-width:8ch}.login-copy .sub{font-size:1.05rem;max-width:48ch}.login-panel{background:rgba(255,255,255,.84);border:1px solid var(--line);border-radius:30px;padding:26px;box-shadow:0 20px 50px rgba(25,54,40,.10)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.stat b{display:block;color:var(--g);font-size:1.2rem}.stat span{font-size:.78rem;color:var(--muted)}
+.day-list{display:grid;gap:10px;margin-top:12px}.day-item{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #edf1ee}.day-item:last-child{border-bottom:0}.day-time{color:var(--muted);font-size:.82rem;min-width:52px}.day-name{flex:1;font-weight:700}.price{font-weight:800;color:var(--g)}
+.inline-add{display:grid;grid-template-columns:1fr 110px;gap:10px;margin-top:10px}.overview-days{display:grid;gap:10px}.overview-day{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.loader{width:56px;height:56px;border:5px solid #d9e4dc;border-top-color:var(--g);border-radius:50%;margin:180px auto 22px;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){
+  body{display:block;padding:0;background:var(--surface)}body:before{display:none}
+  .content,.content.login-content{width:100%;display:block}
+  #app{width:100%;height:100dvh;min-height:100dvh;border:0;border-radius:0;box-shadow:none;background:var(--surface)}
+  .scr{padding:calc(22px + env(safe-area-inset-top,0px)) 18px calc(24px + env(safe-area-inset-bottom,0px))}
+  .login-wrap{grid-template-columns:1fr;gap:22px;padding-top:10px}.login-copy h2{font-size:2.7rem}.login-copy .sub{font-size:.96rem}.login-panel{padding:20px;border-radius:22px}.stats{display:none}
+  .card{border-radius:20px;padding:18px}.chips{grid-template-columns:repeat(3,1fr)}.inline-add{grid-template-columns:1fr 92px}.sheet{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:380px){.chips{gap:7px}.chip{padding:10px 7px;font-size:.82rem}.row{gap:10px}.big{font-size:1.9rem}}
 </style>
 </head>
 <body>
@@ -53,19 +93,18 @@ if(k=="plan"){const ex=s.sp[d]-s.db[d],r=s.days-d-1;s.ab+=ex;if(r)for(let i=d+1;
 else if(k=="day")s.cheap[d]=1;else s.warned[d]=1;
 s.sheet=null;R()}
 function R(){const e=$("#app"),k=P[s.city][1];let h="";
-if(s.sc=="login")h=`<h2 style="margin-top:70px">TravelFit</h2><div class="sub">Plan Saudi trips that fit your budget.</div><div class="card"><input aria-label="Email" value="user@example.com"><input aria-label="Password" type="password" value="password"></div><button class="btn" onclick="go('setup')">Log in</button><button class="btn alt" onclick="go('setup')">Sign up</button>`;
+if(s.sc=="login")h=`<div class="login-wrap"><div class="login-copy"><div class="brand"><span class="brand-dot"></span>TravelFit</div><div class="hero"><div class="eyebrow">Smart Saudi travel planning</div><h2>Travel better. Spend smarter.</h2><div class="sub">Build a budget-aware itinerary, track spending in real time, and adjust your trip without losing control of your budget.</div><div class="stats"><div class="stat"><b>3 cities</b><span>Curated local plans</span></div><div class="stat"><b>Real-time</b><span>Budget tracking</span></div><div class="stat"><b>AI</b><span>Adaptive itinerary</span></div></div></div></div><div class="login-panel"><div class="eyebrow">Welcome back</div><h2 style="font-size:1.8rem">Sign in</h2><div class="sub">Use the demo credentials to explore the prototype.</div><div style="margin-top:18px"><label class="sub">Email</label><input aria-label="Email" value="user@example.com"><label class="sub">Password</label><input aria-label="Password" type="password" value="password"></div><button class="btn" onclick="go('setup')">Log in</button><button class="btn alt" onclick="go('setup')">Create account</button></div></div>`;
 else if(s.sc=="setup")h=`<h2>Plan a trip</h2><div class="sub">Pick a city and how long you stay.</div><div class="card"><label class="sub">City</label><select onchange="s.city=this.value">${Object.keys(P).map(c=>`<option ${c==s.city?"selected":""}>${c}</option>`).join("")}</select><label class="sub">Days</label><div class="row"><button class="chip" style="flex:0 0 48px" aria-label="Fewer days" onclick="s.days=Math.max(1,s.days-1);R()">−</button><b class="big" style="font-size:1.4rem">${s.days}</b><button class="chip" style="flex:0 0 48px" aria-label="More days" onclick="s.days=Math.min(7,s.days+1);R()">+</button></div></div><button class="btn" onclick="calc()">Calculate minimum budget</button>`;
 else if(s.sc=="bud"){const x=s.bud-s.min;h=`<button class="lnk" onclick="go('setup')">‹ Back</button><h2>Your budget</h2><div class="sub">${s.city} · ${s.days} days</div><div class="card"><div class="sub">Minimum budget</div><div class="big">${s.min.toLocaleString("en-US")} SAR</div><button class="lnk" onclick="s.brk=!s.brk;R()">${s.brk?"Hide":"Show"} breakdown</button>${s.brk?`<div class="row"><span>Food</span><b>${s.f[0]}</b></div><div class="row"><span>Transport</span><b>${s.f[1]}</b></div><div class="row"><span>Places (free + cheapest)</span><b>${s.f[2]}</b></div>`:""}</div><label class="sub">Your budget (SAR)</label><input type="text" inputmode="numeric" pattern="[0-9]*" value="${s.bud}" oninput="dg(this);s.bud=+this.value" onchange="R()">${s.err?`<div class="err">${s.err}</div>`:x>=0?`<div class="ok"><b>Extra ${x} SAR</b> · room to spend more without breaking your plan</div>`:""}<button class="btn" onclick="start()">Start trip</button>`}
-else if(s.sc=="gen")h=`<h2 style="margin-top:220px;text-align:center">Building your plan…</h2><div class="sub" style="text-align:center">AI scheduling + location data</div>`;
-else if(s.sc=="ov"){const t=s.sp.reduce((a,b)=>a+b,0);h=`<h2>Trip overview</h2><div class="sub">${s.city} · ${s.days} days</div><div class="card"><div class="row"><span>Total budget</span><b>${Math.round(s.bud)} SAR</b></div><div class="row"><span>Spent</span><b>${t} SAR</b></div><div class="row"><span>Remaining</span><b>${Math.round(s.bud-t)} SAR</b></div></div>${s.db.map((b,i)=>`<div class="row"><span>Day ${i+1}</span><span>${s.sp[i]} / ${Math.round(b)}</span></div>`).join("")}<button class="btn" onclick="go('day')">Back to day plan</button>`}
+else if(s.sc=="gen")h=`<div class="loader"></div><h2 style="text-align:center">Building your plan…</h2><div class="sub" style="text-align:center">Combining your budget, trip duration, and location data.</div>`;
+else if(s.sc=="ov"){const t=s.sp.reduce((a,b)=>a+b,0);h=`<div class="eyebrow">Trip dashboard</div><h2>Trip overview</h2><div class="sub">${s.city} · ${s.days} days</div><div class="card"><div class="row"><span>Total budget</span><b>${Math.round(s.bud)} SAR</b></div><div class="row"><span>Spent</span><b>${t} SAR</b></div><div class="row"><span>Remaining</span><b>${Math.round(s.bud-t)} SAR</b></div><div class="bar"><i style="width:${Math.min(100,100*t/s.bud)}%"></i></div></div><div class="overview-days">${s.db.map((b,i)=>`<div class="overview-day"><div class="row"><span><b>Day ${i+1}</b></span><span>${s.sp[i]} / ${Math.round(b)} SAR</span></div></div>`).join("")}</div><button class="btn" onclick="go('day')">Back to day plan</button>`}
 else{const d=s.d,b=s.db[d],left=Math.round(b-s.sp[d]),st=left<0?"over":left<=.2*b?"warn":"";
-h=`<div class="row"><span class="sub">${s.city}</span><button class="lnk" onclick="go('ov')">Overview</button></div><h2>Day ${d+1} of ${s.days}</h2><div class="card ${st}"><div class="sub">Left today</div><div class="big">${left} SAR</div><div class="bar"><i style="width:${Math.max(0,Math.min(100,100*s.sp[d]/b))}%"></i></div><div class="sub">Spent ${s.sp[d]} of ${Math.round(b)}</div></div><div class="card"><b>Today’s plan</b>${[0,1,2].map(i=>{const p=k[(d*3+i)%6],c=s.cheap[d]?Math.round(p[1]/2):p[1];return`<div class="row"><span>${9+i*3}:00 ${p[0]}</span><b>${c?c+" SAR":"Free"}</b></div>`}).join("")}${s.cheap[d]?'<span class="tag">cheaper options</span>':""}</div><div class="row"><span>Extra you can spend</span><b>${Math.round(s.extra-s.ab)} SAR</b></div><div class="chips">${[50,150,300].map(a=>`<button class="chip" onclick="add(${a})">+${a}</button>`).join("")}</div><div class="row" style="gap:8px;margin-top:8px"><input id="am" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Amount" oninput="dg(this)" style="margin:0"><button class="btn" style="width:90px;margin:0" onclick="add($('#am').value)">Add</button></div><button class="btn alt" onclick="if(s.d<s.days-1){s.d++;s.sheet=null;R()}else go('ov')">${d<s.days-1?"Next day ›":"Finish trip"}</button>`}
+h=`<div class="row"><span class="sub">${s.city}</span><button class="lnk" onclick="go('ov')">Overview</button></div><div class="eyebrow">Daily itinerary</div><h2>Day ${d+1} of ${s.days}</h2><div class="card ${st}"><div class="sub">Left today</div><div class="big">${left} SAR</div><div class="bar"><i style="width:${Math.max(0,Math.min(100,100*s.sp[d]/b))}%"></i></div><div class="sub">Spent ${s.sp[d]} of ${Math.round(b)} SAR</div></div><div class="card"><div class="row"><b>Today’s plan</b><span class="sub">3 stops</span></div><div class="day-list">${[0,1,2].map(i=>{const p=k[(d*3+i)%6],c=s.cheap[d]?Math.round(p[1]/2):p[1];return`<div class="day-item"><span class="day-time">${9+i*3}:00</span><span class="day-name">${p[0]}</span><span class="price">${c?c+" SAR":"Free"}</span></div>`}).join("")}</div>${s.cheap[d]?'<span class="tag">cheaper options</span>':""}</div><div class="row"><span>Extra you can spend</span><b>${Math.round(s.extra-s.ab)} SAR</b></div><div class="chips">${[50,150,300].map(a=>`<button class="chip" onclick="add(${a})">+${a} SAR</button>`).join("")}</div><div class="inline-add"><input id="am" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Custom amount" oninput="dg(this)" style="margin:0"><button class="btn" style="margin:0" onclick="add($('#am').value)">Add</button></div><button class="btn alt" onclick="if(s.d<s.days-1){s.d++;s.sheet=null;R()}else go('ov')">${d<s.days-1?"Next day ›":"Finish trip"}</button>`}
 if(s.sheet=="over")h+=`<div class="sheet"><b style="color:#c0392b">Over today’s budget</b><p class="sub">You are ${Math.round(s.sp[s.d]-s.db[s.d])} SAR over. We will trim places in your next days.</p><button class="btn" onclick="adj('plan')">Adjust my plan</button></div>`;
 if(s.sheet=="warn")h+=`<div class="sheet"><b style="color:#b86a10">${Math.round(s.db[s.d]-s.sp[s.d])} SAR left today</b><p class="sub">Want cheaper options for the rest of today?</p><button class="btn" onclick="adj('day')">Adjust today</button><button class="btn alt" onclick="adj('x')">Dismiss</button></div>`;
 if(s.toast)h+=`<div class="toast" role="alert">${s.toast}</div>`;
-e.innerHTML=`<div class="scr">${h}</div>`;if(s.toast){const t=s.toast;setTimeout(()=>{if(s.toast==t){s.toast="";R()}},2800)}}
-function fit(){$("#app").style.transform=innerWidth>440?"scale("+Math.min(innerHeight/500,innerWidth/400)+")":"none"}
-addEventListener("resize",fit);fit();R();
+e.innerHTML=`<div class="scr"><main class="content ${s.sc=="login"?"login-content":""}">${h}</main></div>`;if(s.toast){const t=s.toast;setTimeout(()=>{if(s.toast==t){s.toast="";R()}},2800)}}
+R();
 </script>
 </body>
 </html>
