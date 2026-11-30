@@ -64,7 +64,7 @@ if(s.sheet=="over")h+=`<div class="sheet"><b style="color:#c0392b">Over today’
 if(s.sheet=="warn")h+=`<div class="sheet"><b style="color:#b86a10">${Math.round(s.db[s.d]-s.sp[s.d])} SAR left today</b><p class="sub">Want cheaper options for the rest of today?</p><button class="btn" onclick="adj('day')">Adjust today</button><button class="btn alt" onclick="adj('x')">Dismiss</button></div>`;
 if(s.toast)h+=`<div class="toast" role="alert">${s.toast}</div>`;
 e.innerHTML=`<div class="scr">${h}</div>`;if(s.toast){const t=s.toast;setTimeout(()=>{if(s.toast==t){s.toast="";R()}},2800)}}
-function fit(){$("#app").style.transform=innerWidth>440?"scale("+Math.min(innerHeight/740,innerWidth/400)+")":"none"}
+function fit(){$("#app").style.transform=innerWidth>440?"scale("+Math.min(innerHeight/500,innerWidth/400)+")":"none"}
 addEventListener("resize",fit);fit();R();
 </script>
 </body>
