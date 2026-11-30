@@ -9,9 +9,9 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#16201b}}
 :root[data-theme="dark"]{--page:#16201b}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--page);min-height:100vh;display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;color:#1f2a24}
+body{margin:0;background:var(--page);height:100vh;overflow:hidden;display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;color:#1f2a24}
 #app{width:340px;height:680px;border:9px solid #14181a;border-radius:38px;background:#efeadc;position:relative;overflow:hidden}
-@media(max-width:440px){body{display:block}#app{width:100%;height:100dvh;border:0;border-radius:0}}
+@media(max-width:440px){body{display:block;overflow:auto;height:auto}#app{width:100%;height:100dvh;border:0;border-radius:0}}
 .scr{height:100%;overflow-y:auto;padding:22px 18px 18px}
 h2{font-size:1.5rem;margin:.1em 0}.sub{color:#6b7068;font-size:.85rem}
 .card{background:#fff;border-radius:16px;padding:14px;margin:12px 0}
@@ -64,7 +64,7 @@ if(s.sheet=="over")h+=`<div class="sheet"><b style="color:#c0392b">Over today’
 if(s.sheet=="warn")h+=`<div class="sheet"><b style="color:#b86a10">${Math.round(s.db[s.d]-s.sp[s.d])} SAR left today</b><p class="sub">Want cheaper options for the rest of today?</p><button class="btn" onclick="adj('day')">Adjust today</button><button class="btn alt" onclick="adj('x')">Dismiss</button></div>`;
 if(s.toast)h+=`<div class="toast" role="alert">${s.toast}</div>`;
 e.innerHTML=`<div class="scr">${h}</div>`;if(s.toast){const t=s.toast;setTimeout(()=>{if(s.toast==t){s.toast="";R()}},2800)}}
-function fit(){$("#app").style.zoom=innerWidth>440?Math.max(1,Math.min(innerHeight/740,3)):1}
+function fit(){$("#app").style.transform=innerWidth>440?"scale("+Math.min(innerHeight/740,innerWidth/400)+")":"none"}
 addEventListener("resize",fit);fit();R();
 </script>
 </body>
